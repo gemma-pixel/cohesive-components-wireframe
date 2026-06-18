@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cohesive Components - Homepage Wireframe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Urbanist', 'sans-serif'],
+                    },
+                    colors: {
+                        cohesive: {
+                            red: '#FF2300',
+                            dark: '#ffffff',
+                            panel: '#f8f9fa',
+                            border: '#e5e7eb',
+                            text: '#111827',
+                            muted: '#6b7280',
+                            charcoal: '#141414'
+                        }
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(rgba(255, 35, 0, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 35, 0, 0.05) 1px, transparent 1px)",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #111827;
+        }
+        .bg-grid {
+            background-size: 40px 40px;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffffff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF2300;
+        }
+
+        /* Subtle Box Pattern */
+        .box-pattern-bg {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.04) 2px, transparent 2px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 2px, transparent 2px);
+            background-size: 60px 60px;
+            background-position: center center;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            animation: marquee 30s linear infinite;
+            width: max-content;
+        }
+    </style>
+</head>
+<body class="antialiased font-sans selection:bg-cohesive-red selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-cohesive-border transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer">
+                    <!-- Embedded Top SVG Logo -->
+                    <svg id="Layer_1_Top" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 774 180" class="h-8 md:h-10 w-auto">
+                        <defs>
+                            <style>.st0 { fill: #ff2300; }</style>
+                        </defs>
+                        <path d="M210.7,73.9c0-22.9,6.7-28.3,34.8-28.3s33.4,4.8,33.4,19.4v1.6h-13.8v-.5c0-6.9-2.5-8.8-19.6-8.8s-20.5,1.6-20.5,16.5,2.7,16.6,20.5,16.6,19.7-2,19.7-9.2v-.8h13.7v2.1c0,14.8-6,19.7-33.4,19.7s-34.8-5.4-34.8-28.3h0Z"/>
+                        <path d="M286.1,73.9c0-22.8,6.1-28.3,36.2-28.3s36.2,5.5,36.2,28.3-6,28.3-36.2,28.3-36.2-5.5-36.2-28.3h0ZM322.3,90.4c19.7,0,21.9-1.6,21.9-16.5s-2.2-16.4-21.9-16.4-21.9,1.6-21.9,16.4,2.2,16.5,21.9,16.5Z"/>
+                        <path d="M367.5,46.7h14.2v20.8h38v-20.8h14.2v54.5h-14.2v-21.2h-38v21.2h-14.2s0-54.5,0-54.5Z"/>
+                        <path d="M444.4,46.7h57.7v11.6h-43.5v9.5h41.2v11.2h-41.2v10.5h44.4v11.6h-58.6v-54.5Z"/>
+                        <path d="M514.9,98.3c-3.8-2.4-4.8-6.2-4.8-12.9v-1.5h14.3v.2c0,3.3.5,4.6,2.4,5.5s6.3,1.4,16,1.4,14.5-.5,16.3-1.3c1.9-.9,2.4-2,2.4-4.6s-.6-3.7-2.3-4.6c-1.7-.8-5.2-1-22.8-1.4-11.1-.3-16.9-1.3-20.4-3.4-3.9-2.4-5.3-6.3-5.3-13.4s2.1-10.9,6-13.2c4.2-2.5,11.5-3.6,25.7-3.6s21.7.9,26.4,3.9c3.9,2.5,4.7,6.7,4.7,12.6v1h-14.3c0-2.6-.3-4.1-2.2-5-2-1-5.9-1.3-14.9-1.3s-13.2.3-15,1.2c-1.9.9-2.3,2.3-2.3,4.3s.9,3.6,2.2,4.2c1.4.7,3.7,1,17.2,1.3,15.3.3,22.2,1.1,26.3,3.6,3.9,2.4,5.2,6.8,5.2,13.5s-1.8,11.2-5.7,13.6c-3.8,2.4-10.5,3.9-27.4,3.9s-23.1-1.1-27.5-3.9h0Z"/>
+                        <path d="M583.8,46.7h14.2v54.5h-14.2v-54.5Z"/>
+                        <path d="M603.9,46.7h16l22.5,43h.1l22.7-43h14.9l-29.4,54.5h-17.5s-29.4-54.5-29.4-54.5Z"/>
+                        <path d="M686.2,46.7h57.7v11.6h-43.5v9.5h41.2v11.2h-41.2v10.5h44.4v11.6h-58.6v-54.5Z"/>
+                        <path d="M219.4,123.8c.5-1.3,1.3-2.4,2.2-3.3s2.1-1.7,3.4-2.2c1.3-.5,2.7-.8,4.2-.8s3.4.4,4.9,1.1,2.7,1.8,3.7,3l-2.2,2c-.6-1-1.5-1.9-2.6-2.5s-2.3-.9-3.7-.9-2.7.3-3.8,1c-1.1.7-2,1.6-2.7,2.7-.7,1.2-1,2.5-1,3.9s.3,2.8,1,3.9,1.6,2.1,2.7,2.8c1.1.7,2.4,1,3.8,1s2.6-.3,3.7-.9c1.1-.6,2-1.4,2.6-2.5l2.3,1.9c-.9,1.3-2.2,2.3-3.7,3.1s-3.2,1.1-5,1.1-2.9-.3-4.2-.8-2.4-1.3-3.4-2.2c-1-.9-1.7-2.1-2.2-3.3s-.8-2.6-.8-4.1.3-2.8.8-4.1h0Z"/>
+                        <path d="M246.4,123.8c.5-1.3,1.3-2.4,2.3-3.3,1-.9,2.1-1.7,3.4-2.2,1.3-.5,2.7-.8,4.2-.8s2.9.3,4.2.8c1.3.5,2.4,1.3,3.4,2.2s1.7,2.1,2.3,3.3.8,2.6.8,4.1-.3,2.9-.8,4.1c-.5,1.3-1.3,2.4-2.3,3.3-1,.9-2.1,1.7-3.4,2.2-1.3.5-2.7.8-4.2.8s-2.9-.3-4.2-.8c-1.3-.5-2.4-1.3-3.4-2.2s-1.7-2.1-2.3-3.3c-.5-1.3-.8-2.6-.8-4.1s.3-2.8.8-4.1ZM249.7,131.9c.7,1.2,1.6,2.1,2.7,2.7s2.4,1,3.8,1,2.7-.3,3.8-1c1.1-.7,2-1.6,2.7-2.7s1-2.5,1-4-.3-2.8-1-4c-.7-1.2-1.6-2.1-2.7-2.7s-2.4-1-3.8-1-2.7.3-3.8,1c-1.1.7-2,1.6-2.7,2.7s-1,2.5-1,4,.3,2.8,1,4h0Z"/>
+                        <path d="M276.5,117.9h2.8l8.5,16.3,8.4-16.3h2.8v20h-3v-14l-7.3,14h-1.9l-7.3-14.1v14.1h-2.9v-20h0Z"/>
+                        <path d="M309.4,117.9h7.1c1.5,0,2.8.3,3.8.8,1.1.5,1.9,1.2,2.5,2.2.6.9.9,2,.9,3.2s-.3,2.3-.9,3.2c-.6.9-1.5,1.6-2.5,2.2s-2.4.8-3.8.8h-4v7.7h-3.1v-20h0ZM316.5,120.4h-4v7.3h4c1.2,0,2.2-.3,2.9-1,.8-.7,1.1-1.6,1.1-2.7s-.4-2-1.1-2.7-1.7-1-2.9-1h0Z"/>
+                        <path d="M332.8,123.8c.5-1.3,1.3-2.4,2.3-3.3,1-.9,2.1-1.7,3.4-2.2s2.7-.8,4.2-.8,2.9.3,4.2.8c1.3.5,2.4,1.3,3.4,2.2s1.7,2.1,2.3,3.3.8,2.6.8,4.1-.3,2.9-.8,4.1c-.5,1.3-1.3,2.4-2.3,3.3-1,.9-2.1,1.7-3.4,2.2-1.3.5-2.7.8-4.2.8s-2.9-.3-4.2-.8c-1.3-.5-2.4-1.3-3.4-2.2s-1.7-2.1-2.3-3.3c-.5-1.3-.8-2.6-.8-4.1s.3-2.8.8-4.1ZM336.1,131.9c.7,1.2,1.6,2.1,2.7,2.7s2.4,1,3.8,1,2.7-.3,3.8-1c1.1-.7,2-1.6,2.7-2.7s1-2.5,1-4-.3-2.8-1-4c-.7-1.2-1.6-2.1-2.7-2.7s-2.4-1-3.8-1-2.7.3-3.8,1c-1.1.7-2,1.6-2.7,2.7s-1,2.5-1,4,.3,2.8,1,4Z"/>
+                        <path d="M362.9,117.9h2.4l11.6,14.8v-14.8h3v20h-2.4l-11.6-14.8v14.8h-3v-20Z"/>
+                        <path d="M390.4,117.9h11.8v2.6h-8.7v5.5h8.2v2.5h-8.2v6.9h8.7v2.6h-11.8v-20h0Z"/>
+                        <path d="M411.7,117.9h2.4l11.6,14.8v-14.8h3v20h-2.4l-11.6-14.8v14.8h-3v-20Z"/>
+                        <path d="M447,137.9h-3.1v-17.4h-6.7v-2.6h16.6v2.6h-6.7v17.4h0Z"/>
+                        <path d="M475.5,135.3c-.7,1-1.6,1.7-2.7,2.2-1.1.5-2.4.8-3.9.8s-3-.3-4.3-.9-2.4-1.5-3.3-2.6l2.2-2c.6.9,1.3,1.6,2.2,2.2s2,.8,3.1.8,2.4-.3,3.2-1,1.3-1.5,1.3-2.6-.2-1.4-.5-1.8c-.3-.4-.7-.7-1.1-.9-.4-.2-.8-.3-1.2-.4-.5,0-1-.2-1.5-.2s-1-.1-1.4-.2c-.2,0-.5-.1-.9-.2-.4,0-.9-.2-1.4-.5-.5-.2-1-.5-1.5-.9-.5-.4-.9-.9-1.1-1.5s-.5-1.3-.5-2.2.3-2.2.9-3.1,1.4-1.6,2.5-2.1c1-.5,2.2-.7,3.5-.7s2.8.3,4,.8,2.1,1.3,2.9,2.3l-2.1,1.9c-.5-.8-1.1-1.4-1.9-1.9-.8-.4-1.7-.7-2.7-.7s-2.1.3-2.8.9-1.1,1.4-1.1,2.3.2,1.2.5,1.6c.3.4.7.6,1.2.8.5.2.8.2,1.1.3.5,0,1,.2,1.5.2.5,0,1,.2,1.4.2.2,0,.5,0,.9.2.4,0,.9.3,1.4.5.5.2,1,.6,1.5,1,.5.4.9,1,1.2,1.6.3.6.5,1.4.5,2.4s-.3,2.4-1,3.4h0Z"/>
+                        <path class="st0" d="M104.8,26.2c-66.7,0-80,12.2-80,62.5s13.3,62.5,80,62.5,79.8-12.2,79.8-62.5-13.5-62.5-79.8-62.5ZM74.6,128.9c-13.3,0-24.1-10.8-24.1-24.1h24.1v24.1ZM74.6,100.8h-24.1v-24.1h24.1v24.1ZM74.6,72.7h-24.1c0-13.3,10.8-24.1,24.1-24.1v24.1ZM102.7,128.9h-24.1v-24.1h24.1v24.1ZM102.7,100.8h-24.1v-24.1h24.1v24.1ZM102.7,72.7h-24.1v-24.1h24.1v24.1ZM130.8,128.9h-24.1c0-13.3,10.8-24.1,24.1-24.1v24.1ZM130.8,72.7c-13.3,0-24.1-10.8-24.1-24.1h24.1v24.1ZM158.9,104.7c0,13.3-10.8,24.1-24.1,24.1h0v-24.1s24.1,0,24.1,0ZM134.8,72.7v-24.1h0c13.3,0,24.1,10.8,24.1,24.1h-24.1Z"/>
+                    </svg>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#capabilities" class="text-cohesive-text hover:text-cohesive-red font-semibold transition-colors">Capabilities</a>
+                    <a href="#materials" class="text-cohesive-text hover:text-cohesive-red font-semibold transition-colors">Materials</a>
+                    <a href="#industries" class="text-cohesive-text hover:text-cohesive-red font-semibold transition-colors">Industries</a>
+                    <a href="#resources" class="text-cohesive-muted hover:text-cohesive-text font-medium transition-colors">Resources</a>
+                    <a href="#" class="text-cohesive-muted hover:text-cohesive-text font-medium transition-colors">About</a>
+                </div>
+
+                <!-- CTAs -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="text-cohesive-text hover:text-cohesive-red transition-colors">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    <a href="#rfq" class="bg-cohesive-red hover:bg-red-700 text-white px-6 py-2.5 rounded-md font-bold transition-all duration-300 shadow-[0_4px_14px_0_rgba(255,35,0,0.39)] hover:shadow-[0_6px_20px_rgba(255,35,0,0.23)]">
+                        Get a Quote
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero Section (with Video Placeholder) -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-[90vh] flex items-center bg-black">
+        <!-- Video Background Placeholder -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-black/60 z-10"></div> <!-- Overlay for text readability -->
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Video Placeholder" class="w-full h-full object-cover opacity-60">
+            <!-- Simulated Video Play Icon for wireframe purposes -->
+            <div class="absolute inset-0 flex justify-center items-center opacity-10 z-0 pointer-events-none">
+                <i class="fa-solid fa-play text-[20rem] text-white"></i>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 w-full text-center">
+            <div class="max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur border border-white/20 text-sm font-semibold text-white mb-6">
+                    <span class="w-2 h-2 rounded-full bg-cohesive-red animate-pulse"></span>
+                    Formerly Sur-Seal. Now Cohesive Components.
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-extrabold text-white leading-[1.1] tracking-tight mb-6">
+                    Custom Component Solutions.<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cohesive-red to-orange-500">From Concept to Production.</span>
+                </h1>
+                <p class="text-xl text-gray-300 mb-10 leading-relaxed max-w-2xl mx-auto">
+                    We partner with you to solve complex converting challenges by turning engineered materials into high-performing, production-ready solutions with expertise, speed and seamless execution.
+                </p>
+                <div class="flex justify-center gap-4">
+                    <a href="#rfq" class="bg-cohesive-red hover:bg-red-700 text-white text-center px-10 py-4 rounded-md font-bold text-lg transition-all shadow-[0_4px_14px_0_rgba(255,35,0,0.39)]">
+                        Get a Quote
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Trusted by Industry-Leading OEMs -->
+    <section class="border-b border-cohesive-border bg-white py-12 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-center text-3xl md:text-4xl font-extrabold text-cohesive-text mb-10">Trusted by Industry-Leading OEMs</h2>
+            
+            <!-- Scrolling Logo Wrapper -->
+            <div class="relative w-full flex overflow-x-hidden group py-2">
+                <div class="flex items-center gap-16 md:gap-24 animate-marquee opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500">
+                    <i class="fa-brands fa-aws text-6xl text-cohesive-text"></i>
+                    <i class="fa-brands fa-medrt text-6xl text-cohesive-text"></i>
+                    <i class="fa-solid fa-car text-6xl text-cohesive-text"></i>
+                    <i class="fa-solid fa-plane-departure text-6xl text-cohesive-text"></i>
+                    <i class="fa-solid fa-solar-panel text-6xl text-cohesive-text"></i>
+                    <i class="fa-solid fa-microchip text-6xl text-cohesive-text"></i>
+                    <!-- Duplicate for infinite scroll effect -->
+                    <i class="fa-brands fa-aws text-6xl text-cohesive-text"></i>
+                    <i class="fa-brands fa-medrt text-6xl text-cohesive-text"></i>
+                    <i class="fa-solid fa-car text-6xl text-cohesive-text"></i>
+                    <i class="fa-solid fa-plane-departure text-6xl text-cohesive-text"></i>
+                    <i class="fa-solid fa-solar-panel text-6xl text-cohesive-text"></i>
+                    <i class="fa-solid fa-microchip text-6xl text-cohesive-text"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: The Cohesive Advantage -->
+    <section class="py-24 bg-cohesive-panel border-b border-cohesive-border relative overflow-hidden">
+        <div class="absolute inset-0 bg-grid-pattern bg-grid opacity-30 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-cohesive-red font-bold tracking-widest uppercase mb-3">MORE THAN A MANUFACTURER</h2>
+                <h3 class="text-4xl md:text-5xl font-extrabold text-cohesive-text mb-6">The Cohesive Advantage.</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="bg-white rounded-xl border border-cohesive-border shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group flex flex-col">
+                    <div class="absolute top-0 right-0 w-2 h-full bg-cohesive-red transform translate-x-full group-hover:translate-x-0 transition-transform z-10"></div>
+                    
+                    <div class="h-56 w-full overflow-hidden shrink-0">
+                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Engineer working in manufacturing plant" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    
+                    <div class="p-8 flex-1">
+                        <h4 class="text-2xl font-bold text-cohesive-text mb-4">Expert Guidance</h4>
+                        <p class="text-cohesive-muted leading-relaxed">Cohesive Components brings a deep technical knowledge to assist in selecting the best materials and converting technology for your application. Our experienced sales team, combined with our applications experts and engineers, ensure the right materials, processes and production paths are chosen.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-cohesive-border shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group flex flex-col">
+                    <div class="absolute top-0 right-0 w-2 h-full bg-cohesive-red transform translate-x-full group-hover:translate-x-0 transition-transform z-10"></div>
+                    
+                    <div class="h-56 w-full overflow-hidden bg-gray-100 shrink-0">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Component manufactured part" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+
+                    <div class="p-8 flex-1">
+                        <h4 class="text-2xl font-bold text-cohesive-text mb-4">Speed that Delivers</h4>
+                        <p class="text-cohesive-muted leading-relaxed">In fast-moving industries where timelines are tight, Cohesive Components moves quickly and decisively to help turn ideas into reality. We have the resources, coordination and follow-through needed to keep projects on track and meet deadlines.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-cohesive-border shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group flex flex-col">
+                    <div class="absolute top-0 right-0 w-2 h-full bg-cohesive-red transform translate-x-full group-hover:translate-x-0 transition-transform z-10"></div>
+                    
+                    <div class="h-56 w-full overflow-hidden bg-gray-100 shrink-0">
+                        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Seamless manufacturing integration" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+
+                    <div class="p-8 flex-1">
+                        <h4 class="text-2xl font-bold text-cohesive-text mb-4">Seamless Integration</h4>
+                        <p class="text-cohesive-muted leading-relaxed">Behind every part is a complex combination of material science, engineering, manufacturing processes and supply chain coordination. Cohesive Components brings it all together with strong supplier relationships, state-of-the-art equipment, manufacturing expertise and first-class, ISO-certified facilities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Core Capabilities -->
+    <section id="capabilities" class="py-24 bg-white border-b border-cohesive-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row justify-between items-end mb-16 gap-8">
+                <div class="max-w-2xl">
+                    <h2 class="text-cohesive-red font-bold tracking-widest uppercase mb-3">Core Capabilities</h2>
+                    <h3 class="text-4xl md:text-5xl font-extrabold text-cohesive-text mb-6">Engineered to Your Exact Specifications.</h3>
+                    <p class="text-xl text-cohesive-muted">From engineering to testing, sourcing to prototyping, we provide cohesive solutions that integrate seamlessly into your assembly line.</p>
+                </div>
+                <div>
+                    <a href="#" class="bg-cohesive-text hover:bg-black text-white px-8 py-4 rounded-md font-bold text-lg transition-colors inline-block whitespace-nowrap">
+                        Explore Capabilities <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 8-item grid as requested -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-cohesive-panel border border-cohesive-border rounded-lg p-6 hover:border-cohesive-red transition-colors flex items-center gap-4 group cursor-pointer">
+                    <i class="fa-solid fa-cut text-cohesive-red text-xl group-hover:scale-110 transition-transform"></i>
+                    <h4 class="font-bold text-cohesive-text">Precision Die-Cutting</h4>
+                </div>
+                <div class="bg-cohesive-panel border border-cohesive-border rounded-lg p-6 hover:border-cohesive-red transition-colors flex items-center gap-4 group cursor-pointer">
+                    <i class="fa-solid fa-cube text-cohesive-red text-xl group-hover:scale-110 transition-transform"></i>
+                    <h4 class="font-bold text-cohesive-text">Custom Molding</h4>
+                </div>
+                <div class="bg-cohesive-panel border border-cohesive-border rounded-lg p-6 hover:border-cohesive-red transition-colors flex items-center gap-4 group cursor-pointer">
+                    <i class="fa-solid fa-layer-group text-cohesive-red text-xl group-hover:scale-110 transition-transform"></i>
+                    <h4 class="font-bold text-cohesive-text">Industrial Laminating</h4>
+                </div>
+                <div class="bg-cohesive-panel border border-cohesive-border rounded-lg p-6 hover:border-cohesive-red transition-colors flex items-center gap-4 group cursor-pointer">
+                    <i class="fa-solid fa-arrows-turn-to-dots text-cohesive-red text-xl group-hover:scale-110 transition-transform"></i>
+                    <h4 class="font-bold text-cohesive-text">Extruding</h4>
+                </div>
+                <div class="bg-cohesive-panel border border-cohesive-border rounded-lg p-6 hover:border-cohesive-red transition-colors flex items-center gap-4 group cursor-pointer">
+                    <i class="fa-solid fa-microscope text-cohesive-red text-xl group-hover:scale-110 transition-transform"></i>
+                    <h4 class="font-bold text-cohesive-text">Precision Skiving</h4>
+                </div>
+                <div class="bg-cohesive-panel border border-cohesive-border rounded-lg p-6 hover:border-cohesive-red transition-colors flex items-center gap-4 group cursor-pointer">
+                    <i class="fa-solid fa-arrows-left-right-to-line text-cohesive-red text-xl group-hover:scale-110 transition-transform"></i>
+                    <h4 class="font-bold text-cohesive-text">Slitting</h4>
+                </div>
+                <div class="bg-cohesive-panel border border-cohesive-border rounded-lg p-6 hover:border-cohesive-red transition-colors flex items-center gap-4 group cursor-pointer">
+                    <i class="fa-solid fa-sheet-plastic text-cohesive-red text-xl group-hover:scale-110 transition-transform"></i>
+                    <h4 class="font-bold text-cohesive-text">Sheeting</h4>
+                </div>
+                <div class="bg-cohesive-panel border border-cohesive-border rounded-lg p-6 hover:border-cohesive-red transition-colors flex items-center gap-4 group cursor-pointer">
+                    <i class="fa-solid fa-droplet text-cohesive-red text-xl group-hover:scale-110 transition-transform"></i>
+                    <h4 class="font-bold text-cohesive-text">Water Jet Cutting</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Custom Manufacturing Solutions -->
+    <section class="py-24 bg-cohesive-charcoal text-white relative overflow-hidden box-pattern-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-cohesive-red font-bold tracking-widest uppercase mb-3">Custom Manufacturing Solutions</h2>
+                <h3 class="text-4xl font-extrabold mb-6">We remove friction from the manufacturing process and deliver high quality solutions that <br>work.</h3>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-y-12 gap-x-8 text-center">
+                <div class="flex flex-col items-center group cursor-pointer">
+                    <div class="w-full h-40 rounded-xl overflow-hidden mb-4 border-2 border-transparent group-hover:border-cohesive-red transition-all">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Engineering Design & Support" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <h4 class="font-bold text-lg group-hover:text-cohesive-red transition-colors">Engineering Design & Support</h4>
+                </div>
+                
+                <div class="flex flex-col items-center group cursor-pointer">
+                    <div class="w-full h-40 rounded-xl overflow-hidden mb-4 border-2 border-transparent group-hover:border-cohesive-red transition-all">
+                        <img src="https://images.unsplash.com/photo-1586528116311-ad8ed7c80a30?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sourcing" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <h4 class="font-bold text-lg group-hover:text-cohesive-red transition-colors">Sourcing</h4>
+                </div>
+                
+                <div class="flex flex-col items-center group cursor-pointer">
+                    <div class="w-full h-40 rounded-xl overflow-hidden mb-4 border-2 border-transparent group-hover:border-cohesive-red transition-all">
+                        <img src="https://images.unsplash.com/photo-1565439387816-3e4b779a1f26?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Assembly" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <h4 class="font-bold text-lg group-hover:text-cohesive-red transition-colors">Assembly</h4>
+                </div>
+                
+                <div class="flex flex-col items-center group cursor-pointer">
+                    <div class="w-full h-40 rounded-xl overflow-hidden mb-4 border-2 border-transparent group-hover:border-cohesive-red transition-all">
+                        <img src="https://images.unsplash.com/photo-1553413077-190dd305871c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Kitting" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <h4 class="font-bold text-lg group-hover:text-cohesive-red transition-colors">Kitting</h4>
+                </div>
+                
+                <div class="flex flex-col items-center group cursor-pointer">
+                    <div class="w-full h-40 rounded-xl overflow-hidden mb-4 border-2 border-transparent group-hover:border-cohesive-red transition-all">
+                        <img src="https://images.unsplash.com/photo-1614064641936-3899f848bcf6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Certified Clean Room" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <h4 class="font-bold text-lg group-hover:text-cohesive-red transition-colors">Certified Clean Room</h4>
+                </div>
+                
+                <div class="flex flex-col items-center group cursor-pointer">
+                    <div class="w-full h-40 rounded-xl overflow-hidden mb-4 border-2 border-transparent group-hover:border-cohesive-red transition-all">
+                        <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Rapid Prototyping" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <h4 class="font-bold text-lg group-hover:text-cohesive-red transition-colors">Rapid Prototyping</h4>
+                </div>
+                
+                <div class="flex flex-col items-center group cursor-pointer">
+                    <div class="w-full h-40 rounded-xl overflow-hidden mb-4 border-2 border-transparent group-hover:border-cohesive-red transition-all">
+                        <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Warehousing" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <h4 class="font-bold text-lg group-hover:text-cohesive-red transition-colors">Warehousing</h4>
+                </div>
+                
+                <div class="flex flex-col items-center group cursor-pointer">
+                    <div class="w-full h-40 rounded-xl overflow-hidden mb-4 border-2 border-transparent group-hover:border-cohesive-red transition-all">
+                        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Toll Converting" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <h4 class="font-bold text-lg group-hover:text-cohesive-red transition-colors">Toll Converting</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Customer Testimonials -->
+    <section class="py-24 bg-cohesive-red text-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <i class="fa-solid fa-quote-left text-6xl opacity-30 mb-8"></i>
+            <h3 class="text-3xl md:text-4xl font-bold leading-relaxed mb-10">
+                "Cohesive Components didn't just fulfill our order; they completely re-engineered our approach to thermal management, saving us weeks of production time and reducing overall costs."
+            </h3>
+            <div class="flex items-center justify-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-black/20 flex items-center justify-center border border-white/30">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="text-left">
+                    <p class="font-extrabold text-lg uppercase tracking-wider">Director of Engineering</p>
+                    <p class="text-white/80">Leading Automotive OEM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Material Selection -->
+    <section id="materials" class="py-24 bg-white border-b border-cohesive-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-cohesive-red font-bold tracking-widest uppercase mb-3">Material Selection</h2>
+                <h3 class="text-4xl font-extrabold text-cohesive-text mb-6">Unparalleled Access. Unbiased Recommendations.</h3>
+                <p class="text-xl text-cohesive-muted mb-8">As a preferred converter for top-tier material manufacturers like 3M, Rogers, and Avery-Dennison, we provide unbiased recommendations and unparalleled access to specialty materials.</p>
+                <a href="#" class="bg-cohesive-text hover:bg-black text-white px-8 py-4 rounded-md font-bold text-lg transition-colors inline-block">
+                    Request a Sample
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
+                <div class="border border-cohesive-border rounded-lg p-6 text-center hover:border-cohesive-red hover:shadow-md transition-all cursor-pointer bg-cohesive-panel">
+                    <h4 class="font-bold text-cohesive-text text-lg">Rubber</h4>
+                </div>
+                <div class="border border-cohesive-border rounded-lg p-6 text-center hover:border-cohesive-red hover:shadow-md transition-all cursor-pointer bg-cohesive-panel">
+                    <h4 class="font-bold text-cohesive-text text-lg">Silicones</h4>
+                </div>
+                <div class="border border-cohesive-border rounded-lg p-6 text-center hover:border-cohesive-red hover:shadow-md transition-all cursor-pointer bg-cohesive-panel">
+                    <h4 class="font-bold text-cohesive-text text-lg">Foams</h4>
+                </div>
+                <div class="border border-cohesive-border rounded-lg p-6 text-center hover:border-cohesive-red hover:shadow-md transition-all cursor-pointer bg-cohesive-panel">
+                    <h4 class="font-bold text-cohesive-text text-lg">Plastics</h4>
+                </div>
+                <div class="border border-cohesive-border rounded-lg p-6 text-center hover:border-cohesive-red hover:shadow-md transition-all cursor-pointer bg-cohesive-panel">
+                    <h4 class="font-bold text-cohesive-text text-lg">Paper, Films & Foils</h4>
+                </div>
+                <div class="border border-cohesive-border rounded-lg p-6 text-center hover:border-cohesive-red hover:shadow-md transition-all cursor-pointer bg-cohesive-panel">
+                    <h4 class="font-bold text-cohesive-text text-lg">Nonwovens</h4>
+                </div>
+                <div class="border border-cohesive-border rounded-lg p-6 text-center hover:border-cohesive-red hover:shadow-md transition-all cursor-pointer bg-cohesive-panel">
+                    <h4 class="font-bold text-cohesive-text text-lg">Tapes & Adhesives</h4>
+                </div>
+                <div class="border border-cohesive-border rounded-lg p-6 text-center hover:border-cohesive-red hover:shadow-md transition-all cursor-pointer bg-cohesive-panel">
+                    <h4 class="font-bold text-cohesive-text text-lg">Thermal Management</h4>
+                </div>
+            </div>
+
+            <!-- Key Material Partners Banner -->
+            <div class="bg-cohesive-panel border border-cohesive-border rounded-xl p-8 flex flex-col md:flex-row items-center justify-between gap-8 shadow-inner">
+                <div>
+                    <h4 class="font-bold text-cohesive-text uppercase tracking-widest text-sm">Key Material Partners</h4>
+                </div>
+                <div class="flex flex-wrap justify-center gap-8 md:gap-16 opacity-60 grayscale">
+                    <span class="text-3xl font-black italic">3M</span>
+                    <span class="text-3xl font-black uppercase">Rogers</span>
+                    <span class="text-3xl font-black uppercase">Avery-Dennison</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 8: Industries Served -->
+    <section id="industries" class="py-24 bg-cohesive-panel relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div class="max-w-2xl">
+                    <h2 class="text-cohesive-red font-bold tracking-widest uppercase mb-3">Industries Served</h2>
+                    <h3 class="text-4xl font-extrabold text-cohesive-text">Engineering for the Extremes.</h3>
+                </div>
+                <a href="#" class="bg-cohesive-red hover:bg-red-700 text-white px-8 py-4 rounded-md font-bold transition-colors whitespace-nowrap shadow-sm">
+                    Explore More Industries
+                </a>
+            </div>
+
+            <!-- 4 Column Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Industry 1 -->
+                <div class="group relative h-[350px] rounded-xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')] bg-cover bg-center transition-transform duration-700 group-hover:scale-110"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90 group-hover:opacity-75 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 p-6 w-full">
+                        <h4 class="text-2xl font-bold text-white mb-1 flex items-center gap-3">
+                            <i class="fa-solid fa-car text-cohesive-red"></i> Automotive
+                        </h4>
+                    </div>
+                </div>
+
+                <!-- Industry 2 -->
+                <div class="group relative h-[350px] rounded-xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')] bg-cover bg-center transition-transform duration-700 group-hover:scale-110"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90 group-hover:opacity-75 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 p-6 w-full">
+                        <h4 class="text-2xl font-bold text-white mb-1 flex items-center gap-3">
+                            <i class="fa-solid fa-heart-pulse text-cohesive-red"></i> Medical
+                        </h4>
+                    </div>
+                </div>
+
+                <!-- Industry 3 -->
+                <div class="group relative h-[350px] rounded-xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')] bg-cover bg-center transition-transform duration-700 group-hover:scale-110"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90 group-hover:opacity-75 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 p-6 w-full">
+                        <h4 class="text-2xl font-bold text-white mb-1 flex items-center gap-3">
+                            <i class="fa-solid fa-server text-cohesive-red"></i> Data Centers
+                        </h4>
+                    </div>
+                </div>
+
+                <!-- Industry 4 -->
+                <div class="group relative h-[350px] rounded-xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')] bg-cover bg-center transition-transform duration-700 group-hover:scale-110"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90 group-hover:opacity-75 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 p-6 w-full">
+                        <h4 class="text-2xl font-bold text-white mb-1 flex items-center gap-3">
+                            <i class="fa-solid fa-industry text-cohesive-red"></i> Industrial
+                        </h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 9: Knowledge Base -->
+    <section id="resources" class="py-24 bg-white border-b border-cohesive-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div class="max-w-2xl">
+                    <h2 class="text-cohesive-red font-bold tracking-widest uppercase mb-3">Knowledge Base</h2>
+                    <h3 class="text-4xl font-extrabold text-cohesive-text">Engineering Insights & Resources.</h3>
+                </div>
+                <a href="#" class="text-cohesive-text border-b-2 border-cohesive-red pb-1 hover:text-cohesive-red transition-colors font-bold whitespace-nowrap">Browse All Articles &rarr;</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="group cursor-pointer">
+                    <div class="h-60 rounded-xl overflow-hidden mb-6 bg-cohesive-panel border border-cohesive-border">
+                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Engineer working" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex gap-3 mb-3">
+                        <span class="text-xs font-bold text-cohesive-red uppercase tracking-wider">Design Guide</span>
+                        <span class="text-xs font-medium text-cohesive-muted">Oct 12, 2026</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-cohesive-text mb-3 group-hover:text-cohesive-red transition-colors">How to Choose Between Silicone Sponge and Solid Silicone</h4>
+                    <p class="text-cohesive-muted text-sm">Understanding compression set, environmental sealing needs, and cost factors when designing your next gasket.</p>
+                </div>
+                
+                <div class="group cursor-pointer">
+                    <div class="h-60 rounded-xl overflow-hidden mb-6 bg-cohesive-panel border border-cohesive-border">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tech circuit board" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex gap-3 mb-3">
+                        <span class="text-xs font-bold text-cohesive-red uppercase tracking-wider">Case Study</span>
+                        <span class="text-xs font-medium text-cohesive-muted">Sep 28, 2026</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-cohesive-text mb-3 group-hover:text-cohesive-red transition-colors">Solving Thermal Runaway in Commercial EV Battery Packs</h4>
+                    <p class="text-cohesive-muted text-sm">How custom thermal interface materials (TIMs) increased battery efficiency by 15% for a leading automaker.</p>
+                </div>
+
+                <div class="group cursor-pointer">
+                    <div class="h-60 rounded-xl overflow-hidden mb-6 bg-cohesive-panel border border-cohesive-border">
+                        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Factory machinery" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex gap-3 mb-3">
+                        <span class="text-xs font-bold text-cohesive-red uppercase tracking-wider">Whitepaper</span>
+                        <span class="text-xs font-medium text-cohesive-muted">Sep 10, 2026</span>
+                    </div>
+                    <h4 class="text-xl font-bold text-cohesive-text mb-3 group-hover:text-cohesive-red transition-colors">The Future of EMI/RFI Shielding in Medical Wearables</h4>
+                    <p class="text-cohesive-muted text-sm">A deep dive into conductive elastomers and foils needed to pass strict FDA interference testing.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 10: Newsletter Sign Up -->
+    <section class="py-20 bg-cohesive-panel border-b border-cohesive-border">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-3xl font-extrabold text-cohesive-text mb-4">Sign Up for Our Monthly Newsletter</h3>
+            <p class="text-cohesive-muted mb-8">Stay up-to-date on the latest engineering insights, material data, and manufacturing trends from Cohesive Components.</p>
+            <form class="flex flex-col sm:flex-row gap-4 max-w-2xl mx-auto">
+                <input type="email" placeholder="Enter your email address" class="flex-1 bg-white border border-cohesive-border rounded-md py-4 px-6 text-cohesive-text focus:outline-none focus:border-cohesive-red focus:ring-1 focus:ring-cohesive-red shadow-sm" required>
+                <button type="submit" class="bg-cohesive-text hover:bg-black text-white px-8 py-4 rounded-md font-bold transition-colors whitespace-nowrap shadow-sm">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-cohesive-charcoal pt-16 pb-8 border-t border-cohesive-border text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Brand Col -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center mb-6">
+                        <!-- Embedded Bottom SVG Logo -->
+                        <svg id="Layer_1_Bottom" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 774 180" class="h-10 w-auto">
+                            <defs>
+                                <style>
+                                    .cls-1 { fill: #ff2300; }
+                                    .cls-2 { fill: none; }
+                                    .cls-3 { fill: #fff; }
+                                </style>
+                            </defs>
+                            <path class="cls-3" d="M74.64,128.87v-24.14h-24.14c0,13.33,10.81,24.14,24.14,24.14Z"/>
+                            <rect class="cls-3" x="50.5" y="76.66" width="24.14" height="24.14"/>
+                            <path class="cls-3" d="M50.5,72.71h24.14v-24.14c-13.33,0-24.14,10.81-24.14,24.14Z"/>
+                            <rect class="cls-3" x="78.58" y="104.74" width="24.14" height="24.14"/>
+                            <rect class="cls-3" x="78.58" y="76.66" width="24.14" height="24.14"/>
+                            <rect class="cls-3" x="78.58" y="48.57" width="24.14" height="24.14"/>
+                            <path class="cls-3" d="M106.67,128.87h24.14v-24.14c-13.33,0-24.14,10.81-24.14,24.14Z"/>
+                            <path class="cls-3" d="M130.8,72.71v-24.14h-24.14c0,13.33,10.81,24.14,24.14,24.14Z"/>
+                            <path class="cls-3" d="M134.75,128.87c13.33,0,24.14-10.81,24.14-24.14h-24.14v24.14Z"/>
+                            <path class="cls-3" d="M134.75,48.57v24.14h24.14c0-13.33-10.81-24.14-24.14-24.14Z"/>
+                            <rect class="cls-2" width="774" height="180"/>
+                            <path class="cls-3" d="M210.74,73.95c0-22.92,6.66-28.32,34.84-28.32s33.43,4.84,33.43,19.41v1.61h-13.81v-.49c0-6.87-2.52-8.76-19.63-8.76s-20.54,1.61-20.54,16.47,2.73,16.61,20.54,16.61,19.7-2.03,19.7-9.18v-.84h13.74v2.1c0,14.79-6.03,19.7-33.43,19.7s-34.84-5.4-34.84-28.32Z"/>
+                            <path class="cls-3" d="M286.15,73.95c0-22.78,6.1-28.32,36.17-28.32s36.24,5.54,36.24,28.32-6.03,28.32-36.24,28.32-36.17-5.54-36.17-28.32ZM322.32,90.42c19.7,0,21.87-1.61,21.87-16.54s-2.17-16.4-21.87-16.4-21.87,1.61-21.87,16.4,2.17,16.54,21.87,16.54Z"/>
+                            <path class="cls-3" d="M367.52,46.69h14.23v20.82h37.99v-20.82h14.23v54.53h-14.23v-21.24h-37.99v21.24h-14.23v-54.53Z"/>
+                            <path class="cls-3" d="M444.38,46.69h57.69v11.64h-43.53v9.53h41.22v11.21h-41.22v10.51h44.44v11.64h-58.6v-54.53Z"/>
+                            <path class="cls-3" d="M514.9,98.35c-3.79-2.45-4.84-6.24-4.84-12.9v-1.47h14.3v.21c0,3.29.49,4.56,2.38,5.54,1.89.98,6.31,1.4,16.05,1.4,11.21,0,14.51-.49,16.26-1.33,1.89-.91,2.38-1.96,2.38-4.56,0-2.38-.63-3.71-2.31-4.56-1.68-.84-5.19-.98-22.85-1.4-11.07-.28-16.89-1.26-20.4-3.44-3.86-2.38-5.33-6.31-5.33-13.39s2.1-10.87,5.96-13.18c4.21-2.52,11.5-3.64,25.66-3.64,12.76,0,21.73.91,26.42,3.93,3.93,2.52,4.7,6.73,4.7,12.62v.98h-14.3v-.07c0-2.52-.28-4.07-2.17-4.98-2.03-.98-5.89-1.33-14.86-1.33-9.88,0-13.25.35-15,1.19-1.89.91-2.31,2.31-2.31,4.28,0,2.52.91,3.57,2.17,4.2,1.4.7,3.72.98,17.17,1.26,15.28.28,22.15,1.05,26.29,3.57,3.93,2.38,5.19,6.8,5.19,13.46,0,7.15-1.82,11.15-5.68,13.6-3.85,2.45-10.51,3.93-27.41,3.93s-23.06-1.05-27.48-3.93Z"/>
+                            <path class="cls-3" d="M583.79,46.69h14.23v54.53h-14.23v-54.53Z"/>
+                            <path class="cls-3" d="M603.87,46.69h16.05l22.5,43.04h.14l22.71-43.04h14.93l-29.37,54.53h-17.52l-29.44-54.53Z"/>
+                            <path class="cls-3" d="M686.2,46.69h57.69v11.64h-43.53v9.53h41.22v11.21h-41.22v10.51h44.44v11.64h-58.6v-54.53Z"/>
+                            <path class="cls-3" d="M219.42,123.84c.53-1.26,1.28-2.37,2.24-3.32.96-.95,2.09-1.69,3.37-2.22,1.29-.53,2.69-.8,4.2-.8,1.77,0,3.4.37,4.9,1.12s2.71,1.75,3.67,3.02l-2.18,1.99c-.65-1.04-1.53-1.87-2.63-2.48-1.1-.61-2.32-.91-3.67-.91-1.42,0-2.7.34-3.83,1.01-1.14.67-2.04,1.59-2.7,2.74-.66,1.16-.99,2.47-.99,3.95s.33,2.77.99,3.93,1.56,2.08,2.7,2.76c1.14.67,2.42,1.01,3.83,1.01s2.59-.31,3.68-.92c1.09-.62,1.96-1.45,2.62-2.49l2.27,1.9c-.95,1.31-2.18,2.34-3.68,3.11-1.5.77-3.16,1.15-4.97,1.15-1.51,0-2.91-.27-4.2-.8-1.29-.53-2.41-1.27-3.37-2.22-.96-.95-1.71-2.06-2.24-3.32s-.8-2.63-.8-4.1.27-2.84.8-4.1Z"/>
+                            <path class="cls-3" d="M246.35,123.83c.54-1.27,1.3-2.37,2.27-3.32.97-.94,2.1-1.68,3.4-2.21,1.3-.53,2.7-.8,4.21-.8s2.92.27,4.21.8c1.3.53,2.43,1.27,3.4,2.21.97.94,1.73,2.05,2.27,3.32s.81,2.64.81,4.11-.27,2.85-.81,4.11c-.54,1.27-1.3,2.37-2.27,3.32s-2.1,1.68-3.4,2.21c-1.3.53-2.7.8-4.21.8s-2.92-.27-4.21-.8c-1.3-.53-2.43-1.27-3.4-2.21s-1.73-2.05-2.27-3.32c-.54-1.27-.81-2.64-.81-4.11s.27-2.84.81-4.11ZM249.7,131.9c.66,1.17,1.56,2.08,2.7,2.74,1.14.66,2.42.99,3.83.99s2.7-.33,3.83-.99c1.14-.66,2.04-1.58,2.7-2.74s.99-2.49.99-3.96-.33-2.82-.99-3.97c-.66-1.16-1.56-2.07-2.7-2.73-1.14-.66-2.42-.99-3.83-.99s-2.7.33-3.83.99c-1.14.66-2.04,1.57-2.7,2.73-.66,1.16-.99,2.48-.99,3.97s.33,2.79.99,3.96Z"/>
+                            <path class="cls-3" d="M276.46,117.95h2.77l8.45,16.29,8.42-16.29h2.77v19.98h-3.02v-13.99l-7.28,13.99h-1.93l-7.28-14.05v14.05h-2.91v-19.98Z"/>
+                            <path class="cls-3" d="M309.39,117.95h7.08c1.47,0,2.75.26,3.83.77,1.08.51,1.93,1.23,2.53,2.16.61.92.91,2,.91,3.23s-.3,2.31-.91,3.23c-.61.92-1.45,1.64-2.53,2.15-1.08.51-2.36.77-3.83.77h-4v7.67h-3.08v-19.98ZM316.47,120.44h-4v7.33h4c1.21,0,2.19-.34,2.94-1.01.75-.67,1.12-1.56,1.12-2.66s-.37-1.99-1.12-2.66-1.73-1.01-2.94-1.01Z"/>
+                            <path class="cls-3" d="M332.78,123.83c.54-1.27,1.3-2.37,2.27-3.32.97-.94,2.1-1.68,3.4-2.21,1.3-.53,2.7-.8,4.21-.8s2.92.27,4.21.8c1.3.53,2.43,1.27,3.4,2.21.97.94,1.73,2.05,2.27,3.32s.81,2.64.81,4.11-.27,2.85-.81,4.11c-.54,1.27-1.3,2.37-2.27,3.32-.97.94-2.1,1.68-3.4,2.21-1.3.53-2.7.8-4.21.8s-2.92-.27-4.21-.8c-1.3-.53-2.43-1.27-3.4-2.21-.97-.94-1.73-2.05-2.27-3.32-.54-1.27-.81-2.64-.81-4.11s.27-2.84.81-4.11ZM336.13,131.9c.66,1.17,1.56,2.08,2.7,2.74,1.14.66,2.42.99,3.83.99s2.7-.33,3.83-.99,2.04-1.58,2.7-2.74.99-2.49.99-3.96-.33-2.82-.99-3.97c-.66-1.16-1.56-2.07-2.7-2.73-1.14-.66-2.42-.99-3.83-.99s-2.7.33-3.83.99c-1.14.66-2.04,1.57-2.7,2.73-.66,1.16-.99,2.48-.99,3.97s.33,2.79.99,3.96Z"/>
+                            <path class="cls-3" d="M362.89,117.95h2.38l11.64,14.83v-14.83h2.97v19.98h-2.38l-11.64-14.8v14.8h-2.97v-19.98Z"/>
+                            <path class="cls-3" d="M390.4,117.95h11.78v2.55h-8.7v5.46h8.17v2.49h-8.17v6.94h8.7v2.55h-11.78v-19.98Z"/>
+                            <path class="cls-3" d="M411.7,117.95h2.38l11.64,14.83v-14.83h2.97v19.98h-2.38l-11.64-14.8v14.8h-2.97v-19.98Z"/>
+                            <path class="cls-3" d="M447.04,137.93h-3.08v-17.41h-6.74v-2.57h16.57v2.57h-6.74v17.41Z"/>
+                            <path class="cls-3" d="M475.5,135.33c-.67.97-1.58,1.72-2.71,2.25-1.14.53-2.43.8-3.86.8-1.58,0-3.03-.3-4.34-.91-1.31-.61-2.4-1.49-3.27-2.64l2.21-2.01c.56.91,1.31,1.64,2.24,2.17.93.53,1.98.8,3.13.8,1.31,0,2.38-.32,3.23-.96.85-.64,1.27-1.53,1.27-2.65,0-.77-.16-1.35-.49-1.76-.33-.41-.71-.7-1.15-.88-.44-.18-.83-.29-1.16-.35-.49-.09-.98-.18-1.47-.25-.49-.07-.97-.15-1.41-.22-.19-.04-.49-.1-.9-.2-.41-.09-.87-.25-1.37-.48-.5-.22-.99-.53-1.46-.91-.47-.38-.85-.88-1.15-1.48s-.45-1.34-.45-2.2c0-1.19.3-2.23.9-3.12.6-.89,1.42-1.58,2.46-2.07,1.04-.49,2.22-.74,3.53-.74,1.47,0,2.79.28,3.95.84,1.16.56,2.11,1.33,2.85,2.32l-2.1,1.87c-.49-.8-1.13-1.43-1.93-1.87-.8-.45-1.7-.67-2.69-.67-1.14,0-2.08.29-2.83.88-.75.59-1.12,1.37-1.12,2.34,0,.67.17,1.19.5,1.57.34.37.73.63,1.18.78.45.15.83.25,1.15.31.48.08.98.15,1.5.22.51.07.97.15,1.38.22.17.04.46.1.87.19.41.09.87.26,1.38.49.51.23,1.01.56,1.48.98.48.42.87.95,1.18,1.6.31.64.46,1.43.46,2.36,0,1.29-.34,2.42-1.01,3.39Z"/>
+                            <path class="cls-1" d="M104.77,26.23c-66.67,0-79.97,12.22-79.97,62.49,0,50.28,13.3,62.5,79.97,62.5s79.82-12.22,79.82-62.5-13.46-62.49-79.82-62.49ZM74.64,128.87c-13.33,0-24.14-10.81-24.14-24.14h24.14v24.14ZM74.64,100.79h-24.14v-24.14h24.14v24.14ZM74.64,72.71h-24.14c0-13.33,10.81-24.14,24.14-24.14v24.14ZM102.72,128.87h-24.14v-24.14h24.14v24.14ZM102.72,100.79h-24.14v-24.14h24.14v24.14ZM102.72,72.71h-24.14v-24.14h24.14v24.14ZM130.8,128.87h-24.14c0-13.33,10.81-24.14,24.14-24.14v24.14ZM130.8,72.71c-13.33,0-24.14-10.81-24.14-24.14h24.14v24.14ZM158.89,104.74c0,13.33-10.81,24.14-24.14,24.14h0v-24.14h24.14ZM134.75,72.71v-24.14h0c13.33,0,24.14,10.81,24.14,24.14h-24.14Z"/>
+                        </svg>
+                    </div>
+                    <p class="text-gray-400 mb-6 text-sm">Engineering the future of sealing and components.</p>
+                </div>
+
+                <!-- Links Col 1 -->
+                <div>
+                    <h4 class="font-bold uppercase tracking-wider mb-6">Capabilities</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-cohesive-red transition-colors">Die-Cutting</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-cohesive-red transition-colors">Custom Molding</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-cohesive-red transition-colors">Industrial Laminating</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-cohesive-red transition-colors">Water Jet Cutting</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links Col 2 -->
+                <div>
+                    <h4 class="font-bold uppercase tracking-wider mb-6">Company</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-cohesive-red transition-colors">About Cohesive Components</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-cohesive-red transition-colors">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-cohesive-red transition-colors">Quality & Certifications</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-cohesive-red transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Links Col 3 -->
+                <div>
+                    <h4 class="font-bold uppercase tracking-wider mb-6">Contact</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li>1-800-555-0199</li>
+                        <li>sales@cohesivecomponents.com</li>
+                        <li class="pt-4">
+                            <div class="flex gap-4">
+                                <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-cohesive-red transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-cohesive-red transition-colors"><i class="fa-brands fa-twitter"></i></a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">&copy; 2026 Cohesive Components. All rights reserved.</p>
+                <div class="flex gap-6 text-sm">
+                    <a href="#" class="text-gray-500 hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
